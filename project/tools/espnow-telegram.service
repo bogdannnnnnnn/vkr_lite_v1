@@ -1,0 +1,21 @@
+[Unit]
+Description=ESP-NOW field receiver and private Telegram monitor
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=pi4
+Group=pi4
+SupplementaryGroups=dialout
+WorkingDirectory=/home/pi4/espnow-field
+Environment="HTTPS_PROXY=http://192.168.1.10:18443"
+ExecStart=/usr/bin/python3 /home/pi4/espnow-field/espnow_telegram_bot.py --token-file /home/pi4/.config/vkr-espnow/telegram.token --state-dir /home/pi4/espnow-field/state --port /dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_14:C1:9F:41:84:68-if00
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

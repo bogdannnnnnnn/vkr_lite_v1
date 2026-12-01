@@ -1,0 +1,25 @@
+[Unit]
+Description=Vibration Lab authenticated LoRa XYZ receiver
+After=local-fs.target vibration-lab.service
+Wants=vibration-lab.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=pi4
+Group=pi4
+SupplementaryGroups=spi gpio
+WorkingDirectory=/home/pi4/lora-diagnostics/receiver
+ExecStart=/usr/bin/python3 -u /home/pi4/lora-diagnostics/receiver/receive_link.py --hal-root /home/pi4/lora-diagnostics/vkr-sx1302-hal --frequency 868900000 --bandwidth 250000 --pa 0
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+KillMode=mixed
+UMask=0077
+NoNewPrivileges=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

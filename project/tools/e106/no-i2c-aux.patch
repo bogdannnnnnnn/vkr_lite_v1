@@ -1,0 +1,115 @@
+--- a/libloragw/src/loragw_hal.c
++++ b/libloragw/src/loragw_hal.c
+@@ -32,6 +32,7 @@
+ #include <string.h>     /* memcpy */
+ #include <unistd.h>     /* symlink, unlink */
+ #include <inttypes.h>
++#include <math.h>        /* NAN for an unavailable temperature measurement */
+ 
+ #include "loragw_reg.h"
+ #include "loragw_hal.h"
+@@ -52,6 +53,15 @@
+ /* --- DEBUG CONSTANTS ------------------------------------------------------ */
+ 
+ #define HAL_DEBUG_FILE_LOG  0
++
++/* EBYTE E106-868G27P2/E15-LW-T1 has no STTS751 or AD5338R.
++ * Board-specific build adaptation from EBYTE's E106 Raspberry Pi SDK note:
++ * https://www.cdebyte.com/pdf-down.aspx?id=2233
++ * Set to 0 only when building for a board with those I2C auxiliaries.
++ */
++#ifndef EBYTE_E106_NO_I2C_AUX
++#define EBYTE_E106_NO_I2C_AUX 1
++#endif
+ 
+ /* -------------------------------------------------------------------------- */
+ /* --- PRIVATE MACROS ------------------------------------------------------- */
+@@ -463,6 +473,11 @@
+         return LGW_HAL_ERROR;
+     }
+ 
++    if (EBYTE_E106_NO_I2C_AUX && (conf->com_type == LGW_COM_SPI) && conf->full_duplex) {
++        printf("ERROR: E106 is half-duplex and has no AD5338R DAC\n");
++        return LGW_HAL_ERROR;
++    }
++
+     /* set internal config according to parameters */
+     CONTEXT_LWAN_PUBLIC = conf->lorawan_public;
+     CONTEXT_BOARD.clksrc = conf->clksrc;
+@@ -1092,7 +1107,10 @@
+     /* Configure the pseudo-random generator (For Debug) */
+     dbg_init_random();
+ 
+-    if (CONTEXT_COM_TYPE == LGW_COM_SPI) {
++    if (EBYTE_E106_NO_I2C_AUX && (CONTEXT_COM_TYPE == LGW_COM_SPI)) {
++        printf("INFO: E106: no I2C temperature sensor/DAC; RSSI temperature correction disabled\n");
++    }
++    if ((CONTEXT_COM_TYPE == LGW_COM_SPI) && !EBYTE_E106_NO_I2C_AUX) {
+         /* Find the temperature sensor on the known supported ports */
+         for (i = 0; i < (int)(sizeof I2C_PORT_TEMP_SENSOR); i++) {
+             ts_addr = I2C_PORT_TEMP_SENSOR[i];
+@@ -1221,7 +1239,7 @@
+         err = LGW_HAL_ERROR;
+     }
+ 
+-    if (CONTEXT_COM_TYPE == LGW_COM_SPI) {
++    if ((CONTEXT_COM_TYPE == LGW_COM_SPI) && !EBYTE_E106_NO_I2C_AUX) {
+         DEBUG_MSG("INFO: Closing I2C for temperature sensor\n");
+         x = i2c_linuxdev_close(ts_fd);
+         if (x != 0) {
+@@ -1254,6 +1272,7 @@
+     uint8_t nb_pkt_found = 0;
+     uint8_t nb_pkt_left = 0;
+     float current_temperature = 0.0, rssi_temperature_offset = 0.0;
++    const bool temperature_available = !(EBYTE_E106_NO_I2C_AUX && (CONTEXT_COM_TYPE == LGW_COM_SPI));
+     /* performances variables */
+     struct timeval tm;
+ 
+@@ -1286,11 +1305,13 @@
+         printf("WARNING: not enough space allocated, fetched %d packet(s), %d will be left in RX buffer\n", nb_pkt_fetched, nb_pkt_left);
+     }
+ 
+-    /* Apply RSSI temperature compensation */
+-    res = lgw_get_temperature(&current_temperature);
+-    if (res != LGW_I2C_SUCCESS) {
+-        printf("ERROR: failed to get current temperature\n");
+-        return LGW_HAL_ERROR;
++    /* Only compensate RSSI when a real temperature measurement is available. */
++    if (temperature_available) {
++        res = lgw_get_temperature(&current_temperature);
++        if (res != LGW_I2C_SUCCESS) {
++            printf("ERROR: failed to get current temperature\n");
++            return LGW_HAL_ERROR;
++        }
+     }
+ 
+     /* Iterate on the RX buffer to get parsed packets */
+@@ -1309,10 +1330,12 @@
+         pkt_data[nb_pkt_found].rssic += CONTEXT_RF_CHAIN[pkt_data[nb_pkt_found].rf_chain].rssi_offset;
+         pkt_data[nb_pkt_found].rssis += CONTEXT_RF_CHAIN[pkt_data[nb_pkt_found].rf_chain].rssi_offset;
+ 
+-        rssi_temperature_offset = sx1302_rssi_get_temperature_offset(&CONTEXT_RF_CHAIN[pkt_data[nb_pkt_found].rf_chain].rssi_tcomp, current_temperature);
+-        pkt_data[nb_pkt_found].rssic += rssi_temperature_offset;
+-        pkt_data[nb_pkt_found].rssis += rssi_temperature_offset;
+-        DEBUG_PRINTF("INFO: RSSI temperature offset applied: %.3f dB (current temperature %.1f C)\n", rssi_temperature_offset, current_temperature);
++        if (temperature_available) {
++            rssi_temperature_offset = sx1302_rssi_get_temperature_offset(&CONTEXT_RF_CHAIN[pkt_data[nb_pkt_found].rf_chain].rssi_tcomp, current_temperature);
++            pkt_data[nb_pkt_found].rssic += rssi_temperature_offset;
++            pkt_data[nb_pkt_found].rssis += rssi_temperature_offset;
++            DEBUG_PRINTF("INFO: RSSI temperature offset applied: %.3f dB (current temperature %.1f C)\n", rssi_temperature_offset, current_temperature);
++        }
+     }
+ 
+     DEBUG_PRINTF("INFO: nb pkt found:%u left:%u\n", nb_pkt_found, nb_pkt_left);
+@@ -1597,6 +1620,11 @@
+ 
+     switch (CONTEXT_COM_TYPE) {
+         case LGW_COM_SPI:
++            if (EBYTE_E106_NO_I2C_AUX) {
++                *temperature = NAN;
++                DEBUG_MSG("INFO: temperature unavailable on E106\n");
++                return LGW_HAL_ERROR;
++            }
+             err = stts751_get_temperature(ts_fd, ts_addr, temperature);
+             break;
+         case LGW_COM_USB:

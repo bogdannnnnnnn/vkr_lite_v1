@@ -1,0 +1,139 @@
+{
+  "provenance": "SYNTHETIC illustrative data, not measured motor performance",
+  "sampling": {
+    "fs_Hz": 800.0,
+    "samples": 2048,
+    "duration_s": 2.56,
+    "df_Hz": 0.390625
+  },
+  "working_band": "10 <= f < 200 Hz; conservative choice, NOT metrologically validated",
+  "strategy_A": "Raw full XYZ server reference; demeaned vector RMS and periodic-Hann FFT",
+  "spectrum": "Periodic Hann: coherent-gain amplitudes and mean-square-per-bin power.\n\n    power_g2 is |FFT|\u00b2/(N*sum(window\u00b2)), doubled except DC/Nyquist.\n    Its sum equals sum((demeaned_signal*window)\u00b2)/sum(window\u00b2),\n    not necessarily the unwindowed finite-record mean square. Not a PSD.\n    ",
+  "strategy_B": {
+    "features": [
+      "RMSvector_g",
+      "crest_vector",
+      "band_RMS10_60_g",
+      "band_RMS60_200_g",
+      "peak_g"
+    ],
+    "center": [
+      0.02298598667821691,
+      1.8546118059416217,
+      0.02201489163573462,
+      0.0041115433767441225,
+      0.04251951691153932
+    ],
+    "scale": [
+      0.001,
+      0.1,
+      0.001,
+      0.001,
+      0.0018603126413646149
+    ],
+    "floors": [
+      0.001,
+      0.1,
+      0.001,
+      0.001,
+      0.001
+    ],
+    "floor_units": [
+      "g",
+      "dimensionless",
+      "g",
+      "g",
+      "g"
+    ],
+    "training_seeds": [
+      18000,
+      18001,
+      18002,
+      18003,
+      18004,
+      18005,
+      18006,
+      18007,
+      18008,
+      18009,
+      18010,
+      18011,
+      18012,
+      18013,
+      18014,
+      18015,
+      18016,
+      18017,
+      18018,
+      18019,
+      18020,
+      18021,
+      18022,
+      18023,
+      18024,
+      18025,
+      18026,
+      18027,
+      18028,
+      18029,
+      18030,
+      18031
+    ],
+    "generator_seed": 18,
+    "score": "max(0, max((features-median)/max(1.4826*MAD,floor)))",
+    "threshold": null,
+    "warning": "Toy one-class baseline only; no universal thresholds or real-motor performance claims",
+    "heldout_score_by_label": {
+      "changed_1X": {
+        "min": 20.685897863740422,
+        "median": 20.824283843817597,
+        "max": 21.06616617942524
+      },
+      "changed_2X": {
+        "min": 13.302376527744734,
+        "median": 13.46016210310271,
+        "max": 13.650539638133562
+      },
+      "normal": {
+        "min": 0.0,
+        "median": 0.03725908383154847,
+        "max": 2.3725960609037613
+      }
+    }
+  },
+  "strategy_C": {
+    "method": "Known measured RPM only; power within \u00b11.5 FFT bins of orders, clipped to working band",
+    "synthetic_example_measured_rpm_assumption": {
+      "rpm": 1500,
+      "P1_over_P10_200": 0.8882072738450919,
+      "P2_over_P10_200": 0.0638684615992135,
+      "out_of_band_orders": []
+    },
+    "missing_rpm": {
+      "rpm": null,
+      "P1_over_P10_200": null,
+      "P2_over_P10_200": null,
+      "out_of_band_orders": []
+    },
+    "alarm_threshold": null,
+    "warning": "Deterministic candidate metrics, not learned; no RPM inference; finite-band leakage may affect ratios"
+  },
+  "transfer": {
+    "model": "theoretical SDOF, NOT fitted to actual motor",
+    "m_kg": 1,
+    "fn_Hz": 80,
+    "damping_ratio": 0.05,
+    "U_kg_m": 1e-05,
+    "formula": "F=U*w^2; x=F/sqrt((k-m*w^2)^2+(c*w)^2); a=w^2*x; k=m*(2*pi*fn)^2; c=2*zeta*m*2*pi*fn"
+  },
+  "numerical_verification": {
+    "absolute_tolerance": 1e-12,
+    "errors": {
+      "rms_error_g": 3.469446951953614e-18,
+      "amplitude_error_g": 0.0,
+      "power_error_g2": 0.0
+    },
+    "passed": true
+  },
+  "physical_input": []
+}

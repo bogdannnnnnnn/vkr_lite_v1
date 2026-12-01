@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>НИР · Вибрационные данные · Capsule</title>
+  <!-- Original, self-contained deck inspired by Capsule's editorial/card language:
+       https://github.com/zarazhangrui/beautiful-html-templates/tree/main/templates/capsule
+       No upstream code, fonts, or images are copied. -->
+  <style>
+    :root {
+      --paper: #f7f4ec;
+      --ink: #1a1a1a;
+      --muted: #4e5350;
+      --coral: #d9a06d;
+      --lime: #d7e2c4;
+      --sky: #d8e5e8;
+      --lilac: #e4ddd2;
+      --cream: #fff8e7;
+      --line: 2px solid var(--ink);
+      font-family: "Avenir Next", "Gill Sans", sans-serif;
+      color: var(--ink);
+      background: #d8d6ce;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { display: flex; flex-direction: column; align-items: center; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #125097; outline-offset: 3px; }
+    a { color: inherit; text-underline-offset: .2em; }
+    .top {
+      width: min(1320px, calc(100% - 32px));
+      margin: 16px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+    }
+    .top p { margin: 0; }
+    .top a { letter-spacing: normal; font-weight: 600; white-space: nowrap; }
+    main { width: min(1320px, calc(100% - 32px)); margin: 0 auto; }
+    .slide {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      min-height: min(760px, calc(100vh - 146px));
+      padding: clamp(26px, 3.8vw, 54px);
+      border: var(--line);
+      border-radius: 3px;
+      background: var(--paper);
+      box-shadow: 0 18px 55px #17181124;
+      overflow: hidden;
+    }
+    .slide[hidden] { display: none !important; }
+    .slide > * { position: relative; z-index: 1; }
+    .slide::before {
+      content: "";
+      position: absolute;
+      width: 440px; height: 440px; border-radius: 50%;
+      right: -210px; top: -270px;
+      border: 2px solid var(--ink);
+      opacity: .23;
+    }
+    .eyebrow { margin: 0 0 13px; font-size: .83rem; letter-spacing: .13em; font-weight: 800; text-transform: uppercase; }
+    h1, h2, h3 { margin: 0; line-height: 1.08; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -.037em; }
+    h1 { font-size: clamp(2.9rem, 5.9vw, 5.9rem); max-width: 980px; }
+    h2 { font-size: clamp(2.4rem, 4.4vw, 4.5rem); max-width: 1050px; }
+    h3 { font-size: clamp(1.18rem, 1.7vw, 1.65rem); }
+    p, li { line-height: 1.39; }
+    p { margin: .5em 0; }
+    .lede { max-width: 960px; font-size: clamp(1.15rem, 1.7vw, 1.55rem); line-height: 1.39; }
+    .section-head { margin-bottom: clamp(18px, 2.3vw, 30px); }
+    .section-head h2 { margin-top: 4px; }
+    .grow { flex: 1; }
+    .grid { display: grid; gap: clamp(12px, 1.6vw, 23px); }
+    .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card {
+      border: var(--line); border-radius: 20px;
+      background: white; padding: clamp(18px, 2vw, 28px); min-width: 0;
+    }
+    .card p { font-size: clamp(.98rem, 1.35vw, 1.25rem); }
+    .sensor-photos { display: flex; gap: 10px; margin: 10px 0; }
+    .sensor-photos img { width: calc(50% - 5px); height: 175px; object-fit: contain; background: white; border-radius: 8px; }
+    .photo-source { font-size: .8rem !important; color: var(--muted); }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+    .card ul, .card ol { margin: .6em 0 0; padding-left: 1.25em; }
+    .card li { margin: .28em 0; font-size: clamp(.98rem, 1.26vw, 1.16rem); }
+    .coral { background: var(--coral); }
+    .lime { background: var(--lime); }
+    .sky { background: var(--sky); }
+    .lilac { background: var(--lilac); }
+    .cream { background: var(--cream); }
+    .label { margin: 0 0 12px; font-weight: 800; font-size: .85rem; letter-spacing: .09em; text-transform: uppercase; }
+    .metric { margin: 10px 0 2px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 4.1vw, 4rem); line-height: 1; font-weight: 700; letter-spacing: -.045em; }
+    .pill {
+      display: inline-block; padding: 7px 14px; border: var(--line);
+      border-radius: 60px; font-size: .92rem; font-weight: 700;
+      background: white; white-space: nowrap;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .strip {
+      border: var(--line); border-radius: 16px; background: var(--cream);
+      padding: 14px 20px; font-weight: 700; font-size: clamp(1rem, 1.4vw, 1.24rem);
+      margin-top: clamp(15px, 2vw, 26px);
+    }
+    .stack { display: grid; gap: 13px; }
+    .flow { display: flex; align-items: stretch; gap: 9px; }
+    .flow .node { flex: 1; min-width: 0; border: var(--line); border-radius: 16px; background: white; padding: 17px; }
+    .flow .node h3 { font-size: clamp(1.02rem, 1.4vw, 1.32rem); }
+    .flow .node p { font-size: clamp(.87rem, 1.15vw, 1.05rem); }
+    .flow .arrow { align-self: center; font-size: 1.7rem; font-weight: 900; }
+    .path { margin-top: 14px; padding: 15px 20px; border: var(--line); border-radius: 15px; background: white; font-size: clamp(.96rem, 1.25vw, 1.16rem); }
+    .path strong { font-size: 1.06em; }
+    .path small { display: block; margin-top: 5px; color: var(--muted); line-height: 1.35; }
+    .big-formula { font-size: clamp(1.4rem, 2.2vw, 2.15rem); font-weight: 750; letter-spacing: -.02em; }
+    .bar { height: 23px; border: var(--line); border-radius: 13px; overflow: hidden; background: repeating-linear-gradient(90deg,#fff,#fff 10px,#e5e7df 10px,#e5e7df 20px); }
+    .bar .fill { height: 100%; min-width: 6px; background: #4794a2; }
+    .rows { display: grid; gap: 14px; }
+    .rows .row { display: grid; grid-template-columns: minmax(165px, 1fr) 3fr; gap: 12px; align-items: center; }
+    .row strong { font-size: clamp(.96rem, 1.3vw, 1.22rem); }
+    .row small { color: var(--muted); }
+    .table { width: 100%; border-collapse: collapse; text-align: left; font-size: clamp(.87rem, 1.15vw, 1.07rem); }
+    .table th, .table td { padding: .7em .6em; border-bottom: 1px solid #969c92; vertical-align: top; }
+    .table th { font-weight: 800; background: var(--sky); }
+    .slide-foot { margin-top: auto; padding-top: 18px; border-top: 1px solid #a1a69d; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: .82rem; color: var(--muted); }
+    .slide-foot strong { color: var(--ink); white-space: nowrap; }
+    .slide-foot span { min-width: 0; overflow-wrap: anywhere; }
+    .controls { width: min(1320px, calc(100% - 32px)); margin: 18px auto 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .control { cursor: pointer; border: var(--line); border-radius: 24px; background: white; color: var(--ink); font: 700 .95rem Arial, sans-serif; padding: 10px 16px; }
+    .control:hover, .dot:hover { background: var(--lime); }
+    .control:disabled { opacity: .4; cursor: not-allowed; }
+    .dots { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 9px; }
+    .dot { width: 17px; height: 17px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: white; cursor: pointer; }
+    .dot[aria-current="true"] { background: var(--ink); }
+    .counter { min-width: 55px; text-align: right; font-weight: 800; }
+    .muted { color: var(--muted); }
+    .accent { color: #75411f; }
+    @media (max-width: 900px) {
+      .three, .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow { flex-wrap: wrap; }
+      .flow .node { flex-basis: 42%; }
+      .flow .arrow:nth-of-type(4) { display: none; }
+    }
+    @media (max-width: 610px) {
+      .top { font-size: .69rem; }
+      .top a { white-space: normal; text-align: right; }
+      .slide { min-height: min(780px, calc(100vh - 116px)); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); padding: 23px; }
+      .two, .three, .four, .flow { grid-template-columns: 1fr; display: grid; }
+      .flow .arrow { display: none; }
+      .card { padding: 17px; }
+      .rows .row { grid-template-columns: 1fr; gap: 6px; }
+      .table { font-size: .85rem; }
+      .table th, .table td { padding: .45em .3em; }
+      .controls { gap: 6px; }
+      .control { font-size: .8rem; padding: 9px; }
+      .dots { gap: 5px; }
+      .dot { width: 12px; height: 12px; }
+      .slide-foot { font-size: .72rem; }
+    }
+    @page { size: A4 landscape; margin: 0; }
+    @media print {
+      :root { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      body, main { display: block; width: 100%; margin: 0; }
+      .top, .controls { display: none; }
+      .slide, .slide[hidden] {
+        display: flex !important; width: 297mm; height: 210mm; min-height: 0;
+        margin: 0; padding: 12mm 15mm; border: 0; border-radius: 0; box-shadow: none;
+        break-after: page; page-break-after: always; overflow: hidden;
+      }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+      .slide::before { display: none; }
+      h1 { font-size: 45pt; }
+      h2 { font-size: 34pt; }
+      .card p, .card li, .path { font-size: 11pt; }
+      .sensor-photos img { height: 40mm; }
+      .photo-source { font-size: 8.5pt !important; }
+      .slide-foot { font-size: 8.5pt; }
+      a { text-decoration: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <header class="top"><p>НИР / VKR · 18 ноября 2026</p><a href="rpz.pdf">РПЗ А4</a><a href="sheets.pdf">5 листов А3</a></header>
+  <main aria-label="Презентация результатов и границ НИР">
+
+    <section class="slide" aria-label="Слайд 1. Титульный">
+      <p class="eyebrow">Научно-исследовательская работа · текущий семестр</p>
+      <div class="grow"></div>
+      <h1>Вибрация:<br>что вычислять,<br>что передавать?</h1>
+      <p class="lede">Сравнение математических моделей обнаружения вибрационных отклонений при целевой частоте сбора 800 Гц.</p>
+      <div class="pills"><span class="pill coral">Математическая модель</span><span class="pill lime">ESP-NOW проверен на стенде</span><span class="pill sky">Моторные данные впереди</span></div>
+      <div class="grow"></div>
+      <div class="slide-foot"><span>РПЗ и пять иллюстративных листов доступны по ссылкам выше</span><strong>01 / 12</strong></div>
+    </section>
+
+    <section class="slide" aria-label="Слайд 2. Постановка задачи" hidden>
+      <div class="section-head"><p class="eyebrow">01 / Исследовательский вопрос</p><h2>Найти баланс,<br>не назначая победителя</h2></div>
+      <div class="grid two grow">
+        <div class="card coral"><p class="label">Вход</p><p class="metric">800 Гц</p><p>Три оси ADXL345, каждое значение int16. Локально нужен непрерывный ряд и учёт пропусков.</p></div>
+        <div class="card lime"><p class="label">Выход</p><p class="metric">Событие?</p><p>Оценить отклонение, ложные тревоги и задержку при ограничениях канала, памяти, энергии.</p></div>
+      </div>
+      <div class="strip">Обнаружение отклонения ≠ классификация режима ≠ диагноз неисправности. Последние требуют своих меток.</div>
+      <div class="slide-foot"><span>Различение отклонения и диагноза — раздел 1 РПЗ</span><strong>02 / 12</strong></div>
+    </section>
+
+    <section class="slide" aria-label="Слайд 3. Архитектура" hidden>
+      <div class="section-head"><p class="eyebrow">02 / Физический тракт</p><h2>Рабочая пара.<br>Интеграция впереди.</h2></div>
+      <img src="assets/architecture.svg" alt="Физическая пара ESP32 и пунктирный запланированный путь к Raspberry Pi" style="width:100%;height:450px;object-fit:contain">
+      <div class="strip">Исправленная прошивка на обеих платах; зашифрованная пара TX/RX запущена. USB сейчас подключён к Mac. Raspberry Pi отвечает на health по Ethernet, но прямой USB-приём и интеграция сайта не проверены.</div>
+      <div class="slide-foot"><span>Пунктир на схеме — проверяемый путь, а не подтверждённый результат</span><strong>03 / 12</strong></div>
+    </section>
+
+    <section class="slide" aria-label="Слайд 4. Предварительная обработка" hidden>
+      <div class="section-head"><p class="eyebrow">03 / Сбор и признаки</p><h2>От отсчёта к окну</h2></div>
+      <div class="grid three grow">
+        <div class="card sky"><p class="label">Физическая сборка</p><div class="sensor-photos"><img src="assets/sensor-top.jpg" alt="Реальный верх сборки ESP32-S3 и датчика"><img src="assets/sensor-bottom.jpg" alt="Обратная сторона реальной сборки"></div><p>Фотографии показывают монтаж, не характеристики датчика и не моторный опыт.</p></div>
+        <div class="card lime"><p class="label">Окно анализа</p><p class="metric">2048</p><p>fs = 800 Гц; T = 2,56 с; шаг FFT Δf = 0,390625 Гц.</p></div>
+        <div class="card coral"><p class="label">Сигналы обработки</p><p class="metric">XYZ</p><p>Удаление среднего, Hann, спектр, векторный RMS и полосовые признаки.</p></div>
+      </div>
+      <div class="strip">Полоса анализа 10–200 Гц; 200–300 Гц исследовательская. 400 Гц — частота Найквиста, не ровная граница измерения.</div>
+      <div class="slide-foot"><span>Основа графиков — CSV из локального расчёта; модельные кривые помечены</span><strong>04 / 12</strong></div>
+    </section>
+
+    <section class="slide" aria-label="Слайд 5. Статистическая модель" hidden>
+      <div class="section-head"><p class="eyebrow">04 / Математическое ядро</p><h2>Окно → признаки → оценка</h2></div>
+      <div class="grid two grow">
+        <div class="card cream"><p class="label">Спектральное окно</p><p class="big-formula">N = 2048; T = 2,56 с<br>Δf = fs/N = 0,390625 Гц</p><p>Для каждой оси: удалить среднее, применить Hann, вычислить FFT и RMS/полосовые признаки. 400 Гц — частота Найквиста, а не подтверждённая граница рабочей полосы.</p></div>
+        <div class="card sky"><p class="label">Устойчивая оценка</p><p class="big-formula">cⱼ = median(xⱼ)<br>sⱼ = max(1,4826·MADⱼ, floorⱼ)</p><p>Сравнение отклонений проводить с учётом режима работы. Пороги, качество и паритет вычислений не заявляются до проверки на размеченных записях.</p></div>
+      </div>
+      <img src="assets/math-pipeline.svg" alt="Этапы от выборки и окна до признаков и сравнения моделей" style="width:100%;height:230px;object-fit:contain">
+      <div class="strip">Математическая модель и сравнение вариантов — основной результат НИР. Скоринговые пороги не выбраны до появления размеченных данных.</div>
+      <div class="slide-foot"><span>Критерии проверяются на одних и тех же окнах</span><strong>05 / 12</strong></div>
+    </section>
+
+    <section class="slide" aria-label="Слайд 6. Текущая адаптация" hidden>
+      <div class="section-head"><p class="eyebrow">05 / Три стратегии исследования</p><h2>Где обучать.<br>Где вычислять.</h2></div>
+      <img src="assets/three-strategies.svg" alt="А: исходный ряд на сервер, Б: серверное обучение и локальный расчёт на ESP, В: заранее заданная локальная формула" style="width:100%;height:430px;object-fit:contain">
+      <div class="strip coral">А — базовая стратегия сравнения. Стендовая запись пока заканчивается в USB/SQLite на Mac. Б/В — расчётные кандидаты, не внедрены в полевую прошивку.</div>
+      <div class="slide-foot"><span>Б: обучение на сервере → коэффициенты на ESP; В: заранее заданная формула без обучения</span><strong>06 / 12</strong></div>
+    </section>
+
+    <section class="slide" aria-label="Слайд 7. Настольная запись" hidden>
+      <div class="section-head"><p class="eyebrow">06 / Физическая запись · не мотор</p><h2>Настольное окно ADXL345</h2></div>
+      <img src="assets/bench-signal.svg" alt="Первые 400 отсчётов реального сигнала трёх осей ADXL345, среднее удалено" style="width:100%;height:360px;object-fit:contain">
+      <div class="grid two">
+        <div class="card sky"><p class="label">Окно на настольной сборке</p><p>Чистое окно seq 703–766: 2048 отсчётов, 2,56 с по номинальной сетке. На графике — первые 400 отсчётов (0,5 с). ADXL345 не на двигателе.</p></div>
+        <div class="card coral"><p class="label">USB/SQLite повтор</p><p>180,024 с · 4508 кадров · 144 256 XYZ; seq 703–5210 без пропусков. Предыдущая запись до исправления имела разрыв в 3 кадра.</p></div>
+      </div>
+      <div class="strip">CRC верны; ошибок FIFO и пропусков внутри архива нет. Одна некорректная USB-строка отброшена. Проверен настольный тракт, не двигатель и не дальность связи.</div>
+      <div class="slide-foot"><span>Реальный ADXL345 · verification/espnow-20261118-repeat.jsonl · measured-results.json</span><strong>07 / 12</strong></div>
+    </section>
+
+    <section class="slide" aria-label="Слайд 8. Частотный анализ" hidden>
+      <div class="section-head"><p class="eyebrow">07 / Синтетическая иллюстрация</p><h2>Рабочая и исследовательская полосы</h2></div>
+      <img src="assets/model-spectrum.svg" alt="Спектральные амплитуды XYZ из синтетического CSV с выделением полосы анализа" style="width:100%;height:470px;object-fit:contain">
+      <div class="strip">Моделирование · 10–200 Гц — рабочая аналитическая полоса, 200–300 Гц исследовательская. 400 Гц — Найквист, не подтверждённый край измерения.</div>
+      <div class="slide-foot"><span>Hann, амплитуды по осям · docs/nir/data/spectrum.csv</span><strong>08 / 12</strong></div>
+    </section>
+
+    <section class="slide" aria-label="Слайд 9. Оценка модели" hidden>
+      <div class="section-head"><p class="eyebrow">08 / Синтетический пример базовой модели</p><h2>Устойчивая оценка S без выбранного порога</h2></div>
+      <img src="assets/model-score.svg" alt="Модельные значения оценки S по расчётным окнам" style="width:100%;height:440px;object-fit:contain">
+      <div class="grid two">
+        <div class="card cream"><p class="big-formula">cⱼ = median(xⱼ)<br>sⱼ = max(1,4826·MADⱼ, floorⱼ)</p></div>
+        <div class="card sky"><p>Кандидат использует RMS, crest, полосовые RMS и peak. Порог отключён: выборка игрушечная, не размеченный моторный набор.</p></div>
+      </div>
+      <div class="slide-foot"><span>Моделирование · docs/nir/data/math-score.csv</span><strong>09 / 12</strong></div>
+    </section>
+
+    <section class="slide" aria-label="Слайд 10. Оборотные частоты и механика" hidden>
+      <div class="section-head"><p class="eyebrow">09 / Аналитические расчёты</p><h2>Частота вращения — контекст, не диагноз</h2></div>
+      <div class="grid two grow">
+        <div class="card sky"><img src="assets/motor-orders.svg" alt="Расчётные 1X, 2X и 3X порядки при разных RPM" style="width:100%;height:300px;object-fit:contain"><p>1X = RPM/60; 2X и 3X — гармонические порядки. Фактические обороты зависят от нагрузки и скольжения.</p></div>
+        <div class="card cream"><img src="assets/motor-mounting.svg" alt="Схематическая точка крепления ADXL345 на корпусе" style="width:100%;height:300px;object-fit:contain"><p>Схема точки установки, не изображение реального двигателя и не экспериментальная установка.</p></div>
+      </div>
+      <div class="strip">Отношения 1X/2X и гармоник сами по себе не определяют неисправность.</div>
+      <div class="slide-foot"><span>Расчёт по docs/nir/data/motor-orders.csv</span><strong>10 / 12</strong></div>
+    </section>
+
+    <section class="slide" aria-label="Слайд 11. Модель механического отклика" hidden>
+      <div class="section-head"><p class="eyebrow">10 / Модель, а не подгонка к двигателю</p><h2>Одномассовый отклик</h2></div>
+      <div class="grid two grow">
+        <div class="card cream"><img src="assets/mechanical-model.svg" alt="Схема SDOF масса-пружина-демпфер" style="width:100%;height:300px;object-fit:contain"><p>Иллюстративная масса–пружина–демпфер модель. Параметры не подогнаны по реальному мотору.</p></div>
+        <div class="card sky"><img src="assets/mechanical-response.svg" alt="Расчётный отклик синтетической SDOF модели" style="width:100%;height:300px;object-fit:contain"><p>Расчётный отклик при заданных параметрах модели; не измеренная характеристика узла.</p></div>
+      </div>
+      <div class="strip">Формула помогает интерпретировать резонанс, но не подтверждает свойства собранного датчика.</div>
+      <div class="slide-foot"><span>docs/nir/data/transfer.csv · модель SDOF</span><strong>11 / 12</strong></div>
+    </section>
+
+    <section class="slide" aria-label="Слайд 12. Выводы и материалы" hidden>
+      <div class="section-head"><p class="eyebrow">11 / Статус и ограничения · 18.11.2026</p><h2>Стенд работает.<br>Далее — моторные опыты.</h2></div>
+      <div class="grid two grow">
+        <div class="card lime"><p class="label">Сейчас подтверждено</p><p>Две ESP32-S3, зашифрованный ESP-NOW. Архив USB/SQLite: 180,024 с, 4508 кадров / 144 256 XYZ без внутренних пропусков.</p><p>Одна некорректная USB-строка отброшена. Pi доступен по Ethernet; USB-приём на Pi и сайт не проверены.</p></div>
+        <div class="card coral"><p class="label">Научная граница</p><p>Модельные графики — синтетические. Настольная запись ADXL345 — реальная, но не моторная. Б/В пока проверены только расчётом, не внедрены в ESP.</p><p><a href="rpz.pdf">РПЗ А4</a> · <a href="sheets.pdf">Листы А3</a></p></div>
+      </div>
+      <div class="strip">Следующий рубеж: проверить интеграцию Pi и сайта и собрать моторные данные. Настольная передача не доказывает измерения на двигателе; победитель моделей не назначен.</div>
+      <div class="slide-foot"><span>Исходные материалы: <a href="rpz.md">текст РПЗ</a> · <a href="sheets.html">листы HTML</a> · <a href="../../../VKR/verification/nir-espnow-math-20261118.md">отчёт проверки</a></span><strong>12 / 12</strong></div>
+    </section>
+  </main>
+  <nav class="controls" aria-label="Навигация по слайдам">
+    <button class="control" id="prev" type="button" aria-label="Предыдущий слайд">← Назад</button>
+    <div class="dots" id="dots" aria-label="Выбор слайда"></div>
+    <span class="counter" id="counter" aria-live="polite"></span>
+    <button class="control" id="next" type="button" aria-label="Следующий слайд">Дальше →</button>
+  </nav>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll(".slide")];
+      const dots = document.getElementById("dots");
+      const previous = document.getElementById("prev");
+      const next = document.getElementById("next");
+      const counter = document.getElementById("counter");
+      let index = 0;
+      slides.forEach((slide, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot";
+        dot.setAttribute("aria-label", `Слайд ${i + 1}: ${slide.getAttribute("aria-label").split(". ").slice(1).join(". ")}`);
+        dot.addEventListener("click", () => show(i));
+        dots.appendChild(dot);
+      });
+      function show(value) {
+        index = Math.max(0, Math.min(slides.length - 1, value));
+        slides.forEach((slide, i) => { slide.hidden = i !== index; });
+        [...dots.children].forEach((dot, i) => { dot.setAttribute("aria-current", i === index ? "true" : "false"); });
+        previous.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+        counter.textContent = `${index + 1} / ${slides.length}`;
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      previous.addEventListener("click", () => show(index - 1));
+      next.addEventListener("click", () => show(index + 1));
+      document.addEventListener("keydown", event => {
+        const target = event.target;
+        if (target instanceof Element && target.closest("a, button, input, textarea, select")) return;
+        if (["ArrowRight", "PageDown", " "].includes(event.key)) { event.preventDefault(); show(index + 1); }
+        if (["ArrowLeft", "PageUp"].includes(event.key)) { event.preventDefault(); show(index - 1); }
+        if (event.key === "Home") { event.preventDefault(); show(0); }
+        if (event.key === "End") { event.preventDefault(); show(slides.length - 1); }
+      });
+      show(0);
+    })();
+  </script>
+</body>
+</html>
