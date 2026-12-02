@@ -1,0 +1,176 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="900" viewBox="0 0 1480 900" role="img" aria-labelledby="title description">
+  <title id="title">Сеть датчиков</title>
+  <desc id="description">Типовые узлы Wi-Fi, ESP-NOW и GFSK, радиоприёмники, Raspberry Pi 4 и канал настройки.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 10 4 L 0 8 Z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="1480" height="900" fill="#ffffff"/>
+  <g id="pi-panel">
+    <rect x="904" y="144" width="532" height="521" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  </g>
+  <g id="mesh-extension">
+    <rect x="46" y="693" width="698" height="130" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-dasharray="9 5"/>
+  </g>
+  <line x1="46" y1="125" x2="1436" y2="125" stroke="#000000" stroke-width="1.3"/>
+  <line x1="46" y1="857" x2="96" y2="857" stroke="#000000" stroke-width="2"/>
+  <line x1="500" y1="857" x2="550" y2="857" stroke="#000000" stroke-width="2" stroke-dasharray="9 5"/>
+  <polyline points="354,249 449,249" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <polyline points="354,412 449,412" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <polyline points="354,575 449,575" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <polyline points="789,249 928,249" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <polyline points="789,412 928,412" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="9 5"/>
+  <polyline points="789,575 928,575" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <polyline points="1095,249 1160,249" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <polyline points="1095,412 1122,412 1122,270 1160,270" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="9 5"/>
+  <polyline points="1095,575 1141,575 1141,292 1160,292" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="9 5"/>
+  <polyline points="1285.5,317 1285.5,348" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="9 5"/>
+  <polyline points="1285.5,441 1285.5,472" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="9 5"/>
+  <polyline points="213,752.5 250,752.5" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="9 5"/>
+  <polyline points="515,752.5 552,752.5" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="9 5"/>
+  <polyline points="213,791.5 250,791.5" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="9 5"/>
+  <polyline points="515,791.5 552,791.5" fill="none" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="9 5"/>
+  <g id="heading">
+    <text x="46" y="63.98" fill="#000000" font-family="Times New Roman, Times, serif" font-size="43" font-weight="700" text-anchor="start">Сеть вибромониторинга на Raspberry Pi 4</text>
+  </g>
+  <g id="subtitle">
+    <text x="46" y="105.42" fill="#000000" font-family="Times New Roman, Times, serif" font-size="22" font-weight="400" text-anchor="start">800 отсчётов/с по каждой оси на узле. Исходные окна по запросу, сводки по расписанию.</text>
+  </g>
+  <g id="measure-nodes">
+    <text x="46" y="163" fill="#000000" font-family="Times New Roman, Times, serif" font-size="25" font-weight="700" text-anchor="start">Измерительные узлы</text>
+  </g>
+  <g id="receiver-paths">
+    <text x="452" y="163" fill="#000000" font-family="Times New Roman, Times, serif" font-size="25" font-weight="700" text-anchor="start">Радиотракт и шлюз</text>
+  </g>
+  <g id="pi-title">
+    <text x="925" y="178.44" fill="#000000" font-family="Times New Roman, Times, serif" font-size="29" font-weight="700" text-anchor="start">Raspberry Pi 4</text>
+  </g>
+  <g id="wifi-node">
+    <rect x="46" y="196" width="308" height="106" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="200.0" y="231.14" fill="#000000" font-family="Times New Roman, Times, serif" font-size="24" font-weight="700" text-anchor="middle">Ближний узел Wi-Fi</text>
+    <text x="200.0" y="255.84" fill="#000000" font-family="Times New Roman, Times, serif" font-size="19" font-weight="400" text-anchor="middle">ADXL345 · ESP32-S3</text>
+    <text x="200.0" y="279.84" fill="#000000" font-family="Times New Roman, Times, serif" font-size="19" font-weight="400" text-anchor="middle">Исходные окна по запросу</text>
+  </g>
+  <g id="esp-node">
+    <rect x="46" y="359" width="308" height="106" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="200.0" y="394.14" fill="#000000" font-family="Times New Roman, Times, serif" font-size="24" font-weight="700" text-anchor="middle">Узел ESP-NOW</text>
+    <text x="200.0" y="418.84" fill="#000000" font-family="Times New Roman, Times, serif" font-size="19" font-weight="400" text-anchor="middle">ADXL345 · ESP32-S3</text>
+    <text x="200.0" y="442.84" fill="#000000" font-family="Times New Roman, Times, serif" font-size="19" font-weight="400" text-anchor="middle">Исходные окна по запросу</text>
+  </g>
+  <g id="fsk-node">
+    <rect x="46" y="522" width="308" height="106" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="200.0" y="557.14" fill="#000000" font-family="Times New Roman, Times, serif" font-size="24" font-weight="700" text-anchor="middle">Удалённый узел</text>
+    <text x="200.0" y="581.84" fill="#000000" font-family="Times New Roman, Times, serif" font-size="19" font-weight="400" text-anchor="middle">ADXL345 · ESP32-S3 · SX1262</text>
+    <text x="200.0" y="605.84" fill="#000000" font-family="Times New Roman, Times, serif" font-size="19" font-weight="400" text-anchor="middle">Сводка и статус по расписанию</text>
+  </g>
+  <g id="wifi-ap">
+    <rect x="449" y="196" width="340" height="106" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="619.0" y="243.14" fill="#000000" font-family="Times New Roman, Times, serif" font-size="24" font-weight="700" text-anchor="middle">Точка доступа Wi-Fi</text>
+    <text x="619.0" y="267.84" fill="#000000" font-family="Times New Roman, Times, serif" font-size="19" font-weight="400" text-anchor="middle">Локальная IP-сеть</text>
+  </g>
+  <g id="esp-gateway">
+    <rect x="449" y="359" width="340" height="106" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="619.0" y="394.14" fill="#000000" font-family="Times New Roman, Times, serif" font-size="24" font-weight="700" text-anchor="middle">Мост ESP-NOW</text>
+    <text x="619.0" y="418.84" fill="#000000" font-family="Times New Roman, Times, serif" font-size="19" font-weight="400" text-anchor="middle">Приёмная ESP32 → USB</text>
+    <text x="619.0" y="442.84" fill="#000000" font-family="Times New Roman, Times, serif" font-size="19" font-weight="400" text-anchor="middle">Прямой тракт проверен на стенде</text>
+  </g>
+  <g id="fsk-gateway">
+    <rect x="449" y="522" width="340" height="106" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="619.0" y="557.14" fill="#000000" font-family="Times New Roman, Times, serif" font-size="24" font-weight="700" text-anchor="middle">Шлюз E106</text>
+    <text x="619.0" y="581.84" fill="#000000" font-family="Times New Roman, Times, serif" font-size="19" font-weight="400" text-anchor="middle">SX1302, приём GFSK</text>
+    <text x="619.0" y="605.84" fill="#000000" font-family="Times New Roman, Times, serif" font-size="19" font-weight="400" text-anchor="middle">Односторонний стенд до Pi</text>
+  </g>
+  <g id="wifi-adapter">
+    <rect x="928" y="213" width="167" height="72" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="1011.5" y="242.56" fill="#000000" font-family="Times New Roman, Times, serif" font-size="21" font-weight="700" text-anchor="middle">Вход Wi-Fi</text>
+    <text x="1011.5" y="265.98" fill="#000000" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">HTTP</text>
+  </g>
+  <g id="esp-adapter">
+    <rect x="928" y="376" width="167" height="72" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="1011.5" y="405.56" fill="#000000" font-family="Times New Roman, Times, serif" font-size="21" font-weight="700" text-anchor="middle">Вход ESP-NOW</text>
+    <text x="1011.5" y="428.98" fill="#000000" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">USB-коллектор</text>
+  </g>
+  <g id="fsk-adapter">
+    <rect x="928" y="539" width="167" height="72" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="1011.5" y="568.56" fill="#000000" font-family="Times New Roman, Times, serif" font-size="21" font-weight="700" text-anchor="middle">Вход GFSK</text>
+    <text x="1011.5" y="591.98" fill="#000000" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">SPI / HAL</text>
+  </g>
+  <g id="ingest">
+    <rect x="1160" y="224" width="251" height="93" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="1285.5" y="265.14" fill="#000000" font-family="Times New Roman, Times, serif" font-size="24" font-weight="700" text-anchor="middle">Общий приём</text>
+    <text x="1285.5" y="288.98" fill="#000000" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">Проверка и номера окон</text>
+  </g>
+  <g id="storage">
+    <rect x="1160" y="348" width="251" height="93" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="1285.5" y="389.14" fill="#000000" font-family="Times New Roman, Times, serif" font-size="24" font-weight="700" text-anchor="middle">Архив</text>
+    <text x="1285.5" y="412.98" fill="#000000" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">Сводки, окна и статусы</text>
+  </g>
+  <g id="website">
+    <rect x="1160" y="472" width="251" height="93" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="1285.5" y="501.64" fill="#000000" font-family="Times New Roman, Times, serif" font-size="24" font-weight="700" text-anchor="middle">Сайт</text>
+    <text x="1285.5" y="525.48" fill="#000000" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">История и профиль узла</text>
+    <text x="1285.5" y="548.48" fill="#000000" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="middle">Версия и статус применения</text>
+  </g>
+  <g id="target-note">
+    <text x="1288.5" y="606.26" fill="#000000" font-family="Times New Roman, Times, serif" font-size="16" font-weight="700" text-anchor="middle">Общий приём — этап интеграции</text>
+  </g>
+  <g id="radio-label-0">
+    <text x="401.5" y="232.62" fill="#000000" font-family="Times New Roman, Times, serif" font-size="17" font-weight="400" text-anchor="middle">Wi-Fi</text>
+  </g>
+  <g id="host-label-0">
+    <text x="850.0" y="232.62" fill="#000000" font-family="Times New Roman, Times, serif" font-size="17" font-weight="400" text-anchor="middle">IP / HTTP</text>
+  </g>
+  <g id="radio-label-1">
+    <text x="401.5" y="395.62" fill="#000000" font-family="Times New Roman, Times, serif" font-size="17" font-weight="400" text-anchor="middle">ESP-NOW</text>
+  </g>
+  <g id="host-label-1">
+    <text x="850.0" y="395.62" fill="#000000" font-family="Times New Roman, Times, serif" font-size="17" font-weight="400" text-anchor="middle">USB</text>
+  </g>
+  <g id="radio-label-2">
+    <text x="401.5" y="558.62" fill="#000000" font-family="Times New Roman, Times, serif" font-size="17" font-weight="400" text-anchor="middle">GFSK</text>
+  </g>
+  <g id="host-label-2">
+    <text x="850.0" y="558.62" fill="#000000" font-family="Times New Roman, Times, serif" font-size="17" font-weight="400" text-anchor="middle">SPI</text>
+  </g>
+  <g id="mesh-title">
+    <text x="63" y="719.92" fill="#000000" font-family="Times New Roman, Times, serif" font-size="22" font-weight="700" text-anchor="start">Расширение ближней сети</text>
+  </g>
+  <g id="mesh-wifi-node">
+    <rect x="62" y="738" width="151" height="29" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="137.5" y="755.76" fill="#000000" font-family="Times New Roman, Times, serif" font-size="16" font-weight="700" text-anchor="middle">Узел Wi-Fi</text>
+  </g>
+  <g id="mesh-wifi-relay">
+    <rect x="250" y="738" width="265" height="29" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="382.5" y="755.76" fill="#000000" font-family="Times New Roman, Times, serif" font-size="16" font-weight="700" text-anchor="middle">Доп. точка доступа / Wi-Fi mesh</text>
+  </g>
+  <g id="mesh-wifi-dest">
+    <rect x="552" y="738" width="176" height="29" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="640.0" y="755.76" fill="#000000" font-family="Times New Roman, Times, serif" font-size="16" font-weight="700" text-anchor="middle">IP-сеть</text>
+  </g>
+  <g id="mesh-esp-node">
+    <rect x="62" y="777" width="151" height="29" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="137.5" y="794.76" fill="#000000" font-family="Times New Roman, Times, serif" font-size="16" font-weight="700" text-anchor="middle">Узел ESP-NOW</text>
+  </g>
+  <g id="mesh-esp-relay">
+    <rect x="250" y="777" width="265" height="29" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="382.5" y="794.76" fill="#000000" font-family="Times New Roman, Times, serif" font-size="16" font-weight="700" text-anchor="middle">Прикладной ретранслятор</text>
+  </g>
+  <g id="mesh-esp-dest">
+    <rect x="552" y="777" width="176" height="29" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="640.0" y="794.76" fill="#000000" font-family="Times New Roman, Times, serif" font-size="16" font-weight="700" text-anchor="middle">USB-мост</text>
+  </g>
+  <g id="configuration">
+    <rect x="767" y="693" width="669" height="130" rx="0" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-dasharray="9 5"/>
+    <text x="782" y="739.5" fill="#000000" font-family="Times New Roman, Times, serif" font-size="25" font-weight="700" text-anchor="start">Настройка узлов</text>
+    <text x="782" y="765.2" fill="#000000" font-family="Times New Roman, Times, serif" font-size="20" font-weight="400" text-anchor="start">Сайт → Pi → Wi-Fi или сервисный USB → ESP.</text>
+    <text x="782" y="790.2" fill="#000000" font-family="Times New Roman, Times, serif" font-size="20" font-weight="400" text-anchor="start">Обратный канал GFSK и ESP-NOW проверяется отдельно.</text>
+  </g>
+  <g id="legend-current">
+    <text x="108" y="860.98" fill="#000000" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="start">Передача подтверждена отдельно</text>
+  </g>
+  <g id="legend-later">
+    <text x="562" y="860.98" fill="#000000" font-family="Times New Roman, Times, serif" font-size="18" font-weight="400" text-anchor="start">Интеграция или расширение</text>
+  </g>
+</svg>
